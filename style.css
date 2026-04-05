@@ -1,0 +1,463 @@
+/**
+ * style.css — DestanFY e-Fatura Yönetimi Tema Stilleri
+ *
+ * İçerik:
+ *  1. CSS Değişkenleri (renk paleti)
+ *  2. Genel / Reset
+ *  3. Header
+ *  4. Özet Kartlar
+ *  5. Filtre Barı
+ *  6. Tab Sistemi
+ *  7. Fatura Tablosu
+ *  8. Badge ve Etiketler
+ *  9. Detay Modalı
+ * 10. Responsive Uyarlamalar
+ */
+
+/* ===========================================================================
+   1. CSS DEĞİŞKENLERİ — Renk Paleti
+   =========================================================================== */
+:root {
+    --dfy-primary:      #1A56DB;  /* Ana mavi */
+    --dfy-primary-dk:   #1244b8;  /* Koyu mavi (hover) */
+    --dfy-primary-lt:   #EBF0FF;  /* Açık mavi (arka plan vurgu) */
+
+    --dfy-success:      #057A55;  /* Yeşil (KABUL) */
+    --dfy-success-lt:   #DEF7EC;  /* Açık yeşil */
+
+    --dfy-warning:      #92400E;  /* Amber metin (BEKLEMEDE) */
+    --dfy-warning-lt:   #FEF3C7;  /* Açık amber */
+
+    --dfy-danger:       #9B1C1C;  /* Kırmızı metin (RED) */
+    --dfy-danger-lt:    #FDE8E8;  /* Açık kırmızı */
+
+    --dfy-purple:       #6C2BD9;  /* Mor (KDV kartı) */
+    --dfy-purple-lt:    #EDE9FE;  /* Açık mor */
+
+    --dfy-amber-card:   #D97706;  /* Alış kartı ikonu */
+    --dfy-amber-lt:     #FFFBEB;  /* Alış kartı arka plan */
+
+    --dfy-border:       #E5E7EB;  /* Genel border rengi */
+    --dfy-text-muted:   #6B7280;  /* Soluk metin */
+    --dfy-text-main:    #111827;  /* Ana metin */
+}
+
+/* ===========================================================================
+   2. GENEL / RESET
+   =========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dfy-text-main);
+    background-color: #F3F4F6;
+    min-height: 100vh;
+}
+
+/* ===========================================================================
+   3. HEADER
+   =========================================================================== */
+.dfy-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--dfy-border);
+    z-index: 1030;
+}
+
+/* Marka adı */
+.dfy-logo-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dfy-primary);
+    letter-spacing: -0.3px;
+}
+
+/* "|" ayırıcı */
+.dfy-header-divider {
+    color: var(--dfy-border);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* "e-Fatura Yönetimi" yazısı */
+.dfy-header-subtitle {
+    font-size: 0.9rem;
+    color: var(--dfy-text-muted);
+    font-weight: 500;
+}
+
+/* Mükellef avatar dairesi */
+.dfy-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--dfy-primary-lt);
+    color: var(--dfy-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Mükellef adı */
+.dfy-mukellef-ad {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dfy-text-main);
+}
+
+/* Mükellef VKN */
+.dfy-mukellef-vkn {
+    font-size: 0.75rem;
+    color: var(--dfy-text-muted);
+}
+
+/* ===========================================================================
+   4. ÖZET KARTLAR
+   =========================================================================== */
+.dfy-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem 1.25rem 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--dfy-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.dfy-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* İkon alanı */
+.dfy-card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.dfy-card-label {
+    font-size: 0.8rem;
+    color: var(--dfy-text-muted);
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+}
+
+.dfy-card-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dfy-text-main);
+    letter-spacing: -0.3px;
+}
+
+/* Mavi — Toplam Satış */
+.dfy-card-blue .dfy-card-icon {
+    background-color: var(--dfy-primary-lt);
+    color: var(--dfy-primary);
+}
+
+/* Amber — Toplam Alış */
+.dfy-card-amber .dfy-card-icon {
+    background-color: var(--dfy-amber-lt);
+    color: var(--dfy-amber-card);
+}
+
+/* Yeşil — Net Durum */
+.dfy-card-green .dfy-card-icon {
+    background-color: var(--dfy-success-lt);
+    color: var(--dfy-success);
+}
+
+/* Mor — Hesaplanan KDV */
+.dfy-card-purple .dfy-card-icon {
+    background-color: var(--dfy-purple-lt);
+    color: var(--dfy-purple);
+}
+
+/* ===========================================================================
+   5. FİLTRE BARI
+   =========================================================================== */
+.dfy-filter-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--dfy-text-muted);
+    margin-bottom: 0.3rem;
+}
+
+/* Küçük uyarı alert */
+.alert-sm {
+    font-size: 0.825rem;
+    padding: 0.4rem 0.75rem;
+}
+
+/* ===========================================================================
+   6. TAB SİSTEMİ
+   =========================================================================== */
+.dfy-tabs {
+    border-bottom: 2px solid var(--dfy-border);
+    gap: 0.25rem;
+}
+
+.dfy-tab-btn {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    margin-bottom: -2px;        /* Alt border üst üste binsin */
+    padding: 0.6rem 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dfy-text-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.dfy-tab-btn:hover {
+    color: var(--dfy-primary);
+}
+
+.dfy-tab-btn.active {
+    color: var(--dfy-primary);
+    border-bottom-color: var(--dfy-primary);
+    font-weight: 600;
+}
+
+/* ===========================================================================
+   7. FATURA TABLOSU
+   =========================================================================== */
+.dfy-table {
+    font-size: 0.855rem;
+}
+
+.dfy-table thead th {
+    background-color: #F9FAFB;
+    color: var(--dfy-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--dfy-border);
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+}
+
+.dfy-table tbody td {
+    padding: 0.7rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #F3F4F6;
+    color: var(--dfy-text-main);
+}
+
+/* Tıklanabilir satır */
+.dfy-tablo-satir {
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+}
+
+.dfy-tablo-satir:hover {
+    background-color: var(--dfy-primary-lt) !important;
+}
+
+.dfy-tablo-satir:focus {
+    outline: 2px solid var(--dfy-primary);
+    outline-offset: -2px;
+}
+
+/* Fatura numarası vurgusu */
+.dfy-fatura-no {
+    color: var(--dfy-primary);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.82rem;
+}
+
+/* Açıklama sütunu kırpma */
+.dfy-aciklama {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Kategori önerisi */
+.dfy-kategori {
+    font-size: 0.8rem;
+    color: var(--dfy-text-muted);
+    white-space: nowrap;
+}
+
+/* ===========================================================================
+   8. BADGE VE ETİKETLER
+   =========================================================================== */
+
+/* Ortak badge stili */
+.dfy-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25em 0.65em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+/* KABUL — yeşil */
+.dfy-badge-kabul {
+    background-color: var(--dfy-success-lt);
+    color: var(--dfy-success);
+}
+
+/* BEKLEMEDE — amber */
+.dfy-badge-beklemede {
+    background-color: var(--dfy-warning-lt);
+    color: var(--dfy-warning);
+}
+
+/* RED — kırmızı */
+.dfy-badge-red {
+    background-color: var(--dfy-danger-lt);
+    color: var(--dfy-danger);
+}
+
+/* Ortak senaryo etiketi */
+.dfy-tag {
+    display: inline-block;
+    padding: 0.2em 0.55em;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+/* TEMELFATURA — indigo tonları */
+.dfy-tag-temel {
+    background-color: #E0E7FF;
+    color: #3730A3;
+}
+
+/* TICARIIFATURA — yeşil tonları */
+.dfy-tag-ticari {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+
+/* ===========================================================================
+   9. DETAY MODALI
+   =========================================================================== */
+
+/* Modal başlık arka planı */
+.dfy-modal-header {
+    background: linear-gradient(135deg, var(--dfy-primary), var(--dfy-primary-dk));
+    color: #ffffff;
+}
+
+.dfy-modal-header .modal-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Section etiket (küçük üst başlık) */
+.dfy-modal-section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--dfy-text-muted);
+    margin-bottom: 0.3rem;
+}
+
+/* ETTN kod alanı */
+.dfy-ettn {
+    font-size: 0.78rem;
+    word-break: break-all;
+    background-color: #F9FAFB;
+    border: 1px solid var(--dfy-border);
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    display: block;
+    color: var(--dfy-text-main);
+}
+
+/* Tutar özeti alt bölümü */
+.dfy-tutar-ozet {
+    background-color: #F9FAFB;
+    border: 1px solid var(--dfy-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dfy-tutar-satir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--dfy-border);
+}
+
+.dfy-tutar-satir:last-child {
+    border-bottom: none;
+}
+
+.dfy-tutar-label {
+    font-size: 0.85rem;
+    color: var(--dfy-text-muted);
+}
+
+.dfy-tutar-deger {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dfy-text-main);
+}
+
+/* Toplam satır vurgusu */
+.dfy-tutar-toplam {
+    background-color: var(--dfy-primary-lt);
+}
+
+.dfy-tutar-toplam .dfy-tutar-label,
+.dfy-tutar-toplam .dfy-tutar-deger {
+    color: var(--dfy-primary);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* ===========================================================================
+   10. RESPONSİVE UYARLAMALAR
+   =========================================================================== */
+
+/* Küçük ekranlarda özet kart değer yazı boyutu */
+@media (max-width: 575.98px) {
+    .dfy-card-value {
+        font-size: 1rem;
+    }
+
+    .dfy-table {
+        font-size: 0.78rem;
+    }
+
+    .dfy-table thead th,
+    .dfy-table tbody td {
+        padding: 0.5rem 0.6rem;
+    }
+}
+
+/* Orta ekranlarda tablo yatay kaydırma */
+@media (max-width: 991.98px) {
+    .dfy-aciklama {
+        max-width: 130px;
+    }
+}
