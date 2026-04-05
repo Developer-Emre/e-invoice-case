@@ -1,14 +1,6 @@
 /**
- * app.js — e-Fatura Yönetimi Uygulama Mantığı
  *
- * Sorumluluklar:
- *  - api.php endpoint'lerinden veri çekme (fetch)
- *  - Header, özet kartlar, tablo ve modal render etme
- *  - Tab geçişi, filtre uygulama/temizleme
- *  - Mock AI kategori önerisi
- *  - Tarih validasyonu (frontend tarafı)
  *
- * Bağımlılık: Bootstrap 5 (modal için), index.php'deki id'ler
  */
 
 'use strict';

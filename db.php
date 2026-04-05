@@ -37,7 +37,7 @@ const PARA_BIRIMI_TRY  = 'TRY';
 function mukellefGetir(): array
 {
     return [
-        'ad_soyad'       => 'Ahmet Yılmaz',
+        'ad_soyad'       => 'Emre Sarıgül',
         'vkn'            => '1234567890',
         'vergi_dairesi'  => 'Kadıköy Vergi Dairesi',
         'adres'          => 'Caferağa Mah. Moda Cad. No:42 D:3, Kadıköy / İstanbul',
